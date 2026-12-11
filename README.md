@@ -11,7 +11,7 @@ If Atlas Care helps you, give us a star on GitHub. Your support helps us grow an
 You need Node.js 20 or later and npm. Download the CLI tarball and checksum from this repository's Releases page. From the download folder, verify the tarball and install it:
 
 ```sh
-shasum -a 256 -c SHA256SUMS
+shasum -a 256 -c --ignore-missing SHA256SUMS
 npm install --global --ignore-scripts ./atlas-care-core-0.1.0.tgz
 atlas-care --help
 atlas-care --diagnose-slow 30
