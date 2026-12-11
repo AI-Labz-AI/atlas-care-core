@@ -2,6 +2,10 @@
 
 Atlas Care Core helps you understand what your Mac was doing while it felt slow. It collects local observations of CPU activity, memory pressure, swap activity, and available storage, then explains what it could and could not measure.
 
+[★ Star us on GitHub](https://github.com/AI-Labz-AI/atlas-care-core)
+
+If Atlas Care helps you, give us a star on GitHub. Your support helps us grow and improve the project.
+
 ## Install the CLI on a Mac
 
 You need Node.js 20 or later and npm. Download the CLI tarball and checksum from this repository's Releases page. From the download folder, verify the tarball and install it:
