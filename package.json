@@ -1,0 +1,22 @@
+{
+  "name": "atlas-care-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only local diagnostics for macOS",
+  "license": "MIT",
+  "bin": {
+    "atlas-care": "bin/atlas-care.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dependencies": {}
+}
