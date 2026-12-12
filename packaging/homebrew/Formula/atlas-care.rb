@@ -6,14 +6,14 @@ class AtlasCare < Formula
   license "MIT"
 
   depends_on :macos
-  depends_on "node@22"
+  depends_on "node"
 
   def install
     libexec.install "bin", "src", "package.json"
     doc.install "LICENSE", "README.md", "THIRD_PARTY_NOTICES.md"
     (bin/"atlas-care").write <<~SH
       #!/bin/sh
-      exec "#{formula_opt_bin("node@22")}/node" "#{libexec}/bin/atlas-care.js" "$@"
+      exec "#{formula_opt_bin("node")}/node" "#{libexec}/bin/atlas-care.js" "$@"
     SH
     chmod 0755, bin/"atlas-care"
   end

@@ -33,8 +33,9 @@ jobs:
             fi
           done <<< "$installed"
           ! command -v node || exit 1
-          [[ -z "$(brew list --versions node@22)" ]]
+          [[ -z "$(brew list --versions node)" ]]
           [[ -z "$(brew list --versions atlas-care)" ]]
+          ! command -v atlas-care || exit 1
           ! brew tap | grep -Fxq ai-labz-ai/tap || exit 1
 
           # Redirect only the proposed tap URL. Homebrew still clones, trusts,
@@ -50,7 +51,9 @@ jobs:
           git config --global --add "url.file://$fixture.insteadOf" https://github.com/AI-Labz-AI/homebrew-tap
 
           brew install ai-labz-ai/tap/atlas-care
-          brew list --versions node@22
+          node_install=$(brew list --versions node)
+          printf '%s\n' "$node_install"
+          [[ "$node_install" == node\ * ]]
           version=$(atlas-care --version)
           printf 'atlas-care --version: %s\n' "$version"
           [[ "$version" == "0.1.1" ]]
@@ -58,5 +61,8 @@ jobs:
           grep -F 'START HERE' "$RUNNER_TEMP/atlas-care-help.txt"
           brew test ai-labz-ai/tap/atlas-care
           brew uninstall ai-labz-ai/tap/atlas-care
+          hash -r
+          [[ ! -e "$(brew --prefix)/bin/atlas-care" && ! -L "$(brew --prefix)/bin/atlas-care" ]]
+          [[ -z "$(brew list --versions atlas-care)" ]]
           ! command -v atlas-care || exit 1
           printf 'Verified atlas-care uninstall.\n'
