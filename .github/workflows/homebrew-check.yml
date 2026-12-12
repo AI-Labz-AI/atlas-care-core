@@ -1,0 +1,68 @@
+name: Homebrew install check
+on:
+  pull_request:
+    paths:
+      - 'packaging/homebrew/**'
+      - '.github/workflows/homebrew-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 12
+    env:
+      HOMEBREW_NO_ANALYTICS: "1"
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install the formula with no Node runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          uname -sm
+          brew --version
+          export PATH="$(brew --prefix)/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+          installed=$(brew list --formula)
+          while IFS= read -r dependency; do
+            if [[ "$dependency" =~ ^node(@[0-9]+)?$ ]]; then
+              brew uninstall --force --ignore-dependencies "$dependency"
+            fi
+          done <<< "$installed"
+          ! command -v node || exit 1
+          [[ -z "$(brew list --versions node)" ]]
+          [[ -z "$(brew list --versions atlas-care)" ]]
+          ! command -v atlas-care || exit 1
+          ! brew tap | grep -Fxq ai-labz-ai/tap || exit 1
+
+          # Redirect only the proposed tap URL. Homebrew still clones, trusts,
+          # downloads the published archive, checks its hash and installs it.
+          fixture=$(mktemp -d "$RUNNER_TEMP/atlas-care-tap.XXXXXX")
+          mkdir "$fixture/Formula"
+          cp packaging/homebrew/Formula/atlas-care.rb "$fixture/Formula/"
+          git -C "$fixture" init --quiet --initial-branch=main
+          git -C "$fixture" add Formula
+          git -C "$fixture" -c user.name=Fixture -c user.email=fixture@example.invalid \
+            commit --quiet -m 'Atlas Care fixture formula'
+          git config --global --add "url.file://$fixture.insteadOf" https://github.com/ai-labz-ai/homebrew-tap
+          git config --global --add "url.file://$fixture.insteadOf" https://github.com/AI-Labz-AI/homebrew-tap
+
+          brew install ai-labz-ai/tap/atlas-care
+          node_install=$(brew list --versions node)
+          printf '%s\n' "$node_install"
+          [[ "$node_install" == node\ * ]]
+          version=$(atlas-care --version)
+          printf 'atlas-care --version: %s\n' "$version"
+          [[ "$version" == "0.1.1" ]]
+          atlas-care --help > "$RUNNER_TEMP/atlas-care-help.txt"
+          grep -F 'START HERE' "$RUNNER_TEMP/atlas-care-help.txt"
+          brew test ai-labz-ai/tap/atlas-care
+          brew uninstall ai-labz-ai/tap/atlas-care
+          hash -r
+          [[ ! -e "$(brew --prefix)/bin/atlas-care" && ! -L "$(brew --prefix)/bin/atlas-care" ]]
+          [[ -z "$(brew list --versions atlas-care)" ]]
+          ! command -v atlas-care || exit 1
+          printf 'Verified atlas-care uninstall.\n'
