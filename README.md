@@ -4,6 +4,18 @@ Atlas Care Core helps you understand what your Mac was doing while it felt slow.
 
 ## Install the CLI on a Mac
 
+### With Homebrew
+
+If you already have Homebrew, run:
+
+```sh
+brew install ai-labz-ai/tap/atlas-care
+```
+
+Homebrew installs the required Node.js runtime automatically. To uninstall Atlas Care Core, run `brew uninstall ai-labz-ai/tap/atlas-care`.
+
+### Without Homebrew
+
 You need Node.js 20 or later and npm. Download the [v0.1.1 CLI tarball](https://github.com/AI-Labz-AI/atlas-care-core/releases/download/v0.1.1/atlas-care-core-0.1.1.tgz) and [SHA256SUMS](https://github.com/AI-Labz-AI/atlas-care-core/releases/download/v0.1.1/SHA256SUMS) into the same folder. Open Terminal in that folder, then verify and install the CLI:
 
 ```sh
@@ -13,13 +25,17 @@ test -f ./atlas-care-core-0.1.1.tgz &&
   atlas-care --version
 ```
 
-The checksum step should print `atlas-care-core-0.1.1.tgz: OK`. The source archive is optional. Once installed, run a 30-second observation:
+The checksum step should print `atlas-care-core-0.1.1.tgz: OK`. The source archive is optional. To remove the npm installation, run `npm uninstall --global atlas-care-core`.
+
+### First scan
+
+Once installed, run a 30-second observation:
 
 ```sh
 atlas-care --diagnose-slow 30
 ```
 
-From a source archive or checkout, you can also run `node bin/atlas-care.js --help`. To remove a global install, run `npm uninstall --global atlas-care-core`.
+From a source archive or checkout, you can also run `node bin/atlas-care.js --help`.
 
 This release is a CLI that runs in Terminal. The signed desktop installer is in qualification and is currently unavailable for download.
 
