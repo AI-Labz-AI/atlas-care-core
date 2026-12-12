@@ -2,24 +2,26 @@
 
 Atlas Care Core helps you understand what your Mac was doing while it felt slow. It collects local observations of CPU activity, memory pressure, swap activity, and available storage, then explains what it could and could not measure.
 
-[★ Star us on GitHub](https://github.com/AI-Labz-AI/atlas-care-core)
-
-If Atlas Care helps you, give us a star on GitHub. Your support helps us grow and improve the project.
-
 ## Install the CLI on a Mac
 
-You need Node.js 20 or later and npm. Download the CLI tarball and checksum from this repository's Releases page. From the download folder, verify the tarball and install it:
+You need Node.js 20 or later and npm. Download the [v0.1.1 CLI tarball](https://github.com/AI-Labz-AI/atlas-care-core/releases/download/v0.1.1/atlas-care-core-0.1.1.tgz) and [SHA256SUMS](https://github.com/AI-Labz-AI/atlas-care-core/releases/download/v0.1.1/SHA256SUMS) into the same folder. Open Terminal in that folder, then verify and install the CLI:
 
 ```sh
-shasum -a 256 -c --ignore-missing SHA256SUMS
-npm install --global --ignore-scripts ./atlas-care-core-0.1.0.tgz
-atlas-care --help
+test -f ./atlas-care-core-0.1.1.tgz &&
+  shasum -a 256 -c --ignore-missing SHA256SUMS &&
+  npm install --global --ignore-scripts ./atlas-care-core-0.1.1.tgz &&
+  atlas-care --version
+```
+
+The checksum step should print `atlas-care-core-0.1.1.tgz: OK`. The source archive is optional. Once installed, run a 30-second observation:
+
+```sh
 atlas-care --diagnose-slow 30
 ```
 
 From a source archive or checkout, you can also run `node bin/atlas-care.js --help`. To remove a global install, run `npm uninstall --global atlas-care-core`.
 
-This release contains the command-line diagnostic core. The downloadable Mac app will have a separate Finder installation path once its signed installer is qualified.
+This release is a CLI that runs in Terminal. The signed desktop installer is in qualification and is currently unavailable for download.
 
 ## Interpret a result
 
@@ -30,3 +32,7 @@ Review any report before sharing it. A report can contain device and application
 ## Contribute
 
 See [Contributing](CONTRIBUTING.md) and the [Security policy](SECURITY.md). See [LICENSE](LICENSE) and [Third-party notices](THIRD_PARTY_NOTICES.md) for distribution terms.
+
+[★ Star us on GitHub](https://github.com/AI-Labz-AI/atlas-care-core)
+
+If Atlas Care helps you, give us a star on GitHub. Your support helps us grow and improve the project.
